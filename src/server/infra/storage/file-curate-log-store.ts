@@ -70,7 +70,7 @@ const CurateLogEntryFileSchema = z.discriminatedUnion('status', [
 const ID_PATTERN = new RegExp(`^${CURATE_LOG_ID_PREFIX}-\\d+$`)
 const DEFAULT_MAX_ENTRIES = 100
 /** Entries stuck in "processing" longer than this are considered interrupted (daemon was killed). */
-const STALE_PROCESSING_THRESHOLD_MS = 10 * 60 * 1000 // 10 minutes
+const STALE_PROCESSING_THRESHOLD_MS = 30 * 60 * 1000 // 30 minutes
 
 type FileCurateLogStoreOptions = {
   baseDir: string

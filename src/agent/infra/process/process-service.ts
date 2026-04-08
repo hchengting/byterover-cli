@@ -26,7 +26,7 @@ const DEFAULT_TIMEOUT = 300_000 // 5 minutes
 /**
  * Default maximum timeout (milliseconds).
  */
-const DEFAULT_MAX_TIMEOUT = 600_000 // 10 minutes
+const DEFAULT_MAX_TIMEOUT = 1800000 // 30 minutes
 
 /**
  * Default maximum concurrent background processes.

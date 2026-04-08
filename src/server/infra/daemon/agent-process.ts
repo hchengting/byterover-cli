@@ -243,8 +243,8 @@ async function start(): Promise<void> {
     apiBaseUrl: envConfig.llmApiBaseUrl,
     fileSystem: {workingDirectory: projectPath},
     llm: {
-      maxIterations: 10,
-      maxTokens: 4096,
+      maxIterations: 50,
+      maxTokens: 65536,
       temperature: 0.7,
       topK: 10,
       topP: 0.95,

@@ -20,7 +20,7 @@ import {
 } from './types.js'
 
 /** Default fallback for unknown models */
-export const DEFAULT_MAX_INPUT_TOKENS = 128_000
+export const DEFAULT_MAX_INPUT_TOKENS = 200_000
 export const DEFAULT_CHARS_PER_TOKEN = 4
 
 /**

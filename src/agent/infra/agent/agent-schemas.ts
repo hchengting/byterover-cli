@@ -6,7 +6,7 @@ import {z} from 'zod'
 export const LLMConfigSchema = z
   .object({
     maxIterations: z.number().positive().default(50).describe('Maximum agentic loop iterations'),
-    maxTokens: z.number().positive().default(8192).describe('Maximum output tokens'),
+    maxTokens: z.number().positive().default(65536).describe('Maximum output tokens'),
     temperature: z.number().min(0).max(2).default(0.7).describe('Temperature for generation'),
     topK: z.number().positive().optional().describe('Top-K sampling parameter'),
     topP: z.number().min(0).max(1).optional().describe('Top-P (nucleus) sampling parameter'),

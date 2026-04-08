@@ -140,7 +140,7 @@ export async function createCipherAgentServices(
     environment: {},
     maxConcurrentProcesses: 5,
     maxOutputBuffer: 1_048_576, // 1MB (1024 * 1024)
-    maxTimeout: 600_000, // 10 minutes
+    maxTimeout: 1800000, // 30 minutes
     securityLevel: 'permissive', // Permissive mode: relies on working directory confinement
     workingDirectory,
   })
@@ -349,7 +349,7 @@ export function createSessionServices(
       {
         maxInputTokens: llmConfig.maxInputTokens,
         maxIterations: llmConfig.maxIterations ?? 50,
-        maxTokens: llmConfig.maxTokens ?? 8192,
+        maxTokens: llmConfig.maxTokens ?? 65536,
         model: llmConfig.model ?? 'gemini-3-flash-preview',
         provider,
         temperature: llmConfig.temperature ?? 0.7,
@@ -382,7 +382,7 @@ export function createSessionServices(
     headers: llmConfig.providerHeaders,
     httpConfig: httpConfig as unknown as Record<string, unknown>,
     httpReferer: llmConfig.httpReferer,
-    maxTokens: llmConfig.maxTokens ?? 8192,
+    maxTokens: llmConfig.maxTokens ?? 65536,
     model: llmConfig.model,
     siteName: llmConfig.siteName,
     temperature: llmConfig.temperature ?? 0.7,

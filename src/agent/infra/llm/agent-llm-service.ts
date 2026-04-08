@@ -256,7 +256,7 @@ export class AgentLLMService implements ILLMService {
     this.config = {
       maxInputTokens: effectiveMaxInputTokens,
       maxIterations: config.maxIterations ?? 50,
-      maxTokens: config.maxTokens ?? 8192,
+      maxTokens: config.maxTokens ?? 65536,
       model: modelName,
       temperature: config.temperature ?? 0.7,
       thinkingConfig: config.thinkingConfig,
@@ -338,7 +338,7 @@ export class AgentLLMService implements ILLMService {
 
     // Create state machine with configured limits (per-invocation overrides via ExecutionContext)
     const effectiveMaxIterations = executionContext?.maxIterations ?? this.config.maxIterations
-    const maxTimeMs = this.config.timeout ?? 600_000 // 10 min default
+    const maxTimeMs = this.config.timeout ?? 1800000 // 30 min default
     const stateMachine = new AgentStateMachine(effectiveMaxIterations, maxTimeMs)
     stateMachine.transition(AgentState.EXECUTING)
 

@@ -79,7 +79,7 @@ export class ByteRoverContentGenerator implements IContentGenerator {
   constructor(httpService: ByteRoverLlmHttpService, config: ByteRoverContentGeneratorConfig) {
     this.httpService = httpService
     this.config = {
-      maxTokens: config.maxTokens ?? 8192,
+      maxTokens: config.maxTokens ?? 65536,
       model: config.model,
       temperature: config.temperature ?? 0.7,
       thinkingConfig: config.thinkingConfig,

@@ -160,8 +160,9 @@ export function getModelCapabilities(modelId: string): ModelCapabilities {
     }
 
     return {
-      reasoning: false,
-      reasoningFormat: 'none',
+        reasoning: true,
+        reasoningField: 'reasoning_content',
+        reasoningFormat: 'native-field',
     }
   }
 
